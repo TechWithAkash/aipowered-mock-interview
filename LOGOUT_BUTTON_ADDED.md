@@ -3,6 +3,7 @@
 ## Feature Added
 
 ### Logout Button in Sidebar
+
 Added a dedicated logout button at the bottom of the sidebar, below the user profile section.
 
 ## Changes Made
@@ -10,12 +11,14 @@ Added a dedicated logout button at the bottom of the sidebar, below the user pro
 ### File: `components/layout/Sidebar.jsx`
 
 1. **Added Imports**:
+
    ```jsx
-   import { UserButton, useClerk } from '@clerk/nextjs';  // Added useClerk
-   import { LogOut } from 'lucide-react';  // Added LogOut icon
+   import { UserButton, useClerk } from "@clerk/nextjs"; // Added useClerk
+   import { LogOut } from "lucide-react"; // Added LogOut icon
    ```
 
 2. **Added Sign Out Handler**:
+
    ```jsx
    const { signOut } = useClerk();
 
@@ -38,18 +41,20 @@ Added a dedicated logout button at the bottom of the sidebar, below the user pro
 ## Design Features
 
 ### Visual Design
+
 - **Icon**: LogOut icon from Lucide React
-- **Colors**: 
+- **Colors**:
   - Default: Slate gray text
   - Hover: White text with red accent
-- **Background**: 
+- **Background**:
   - Default: Transparent
   - Hover: Red glow (`bg-red-500/10`)
-- **Border**: 
+- **Border**:
   - Default: Transparent
   - Hover: Red border (`border-red-500/50`)
 
 ### Layout
+
 ```
 ┌────────────────────────────┐
 │  Sidebar                   │
@@ -66,6 +71,7 @@ Added a dedicated logout button at the bottom of the sidebar, below the user pro
 ```
 
 ### User Section Structure
+
 ```jsx
 <div className="p-4 border-t border-slate-800/50 space-y-3">
   {/* User Profile */}
@@ -88,13 +94,15 @@ Added a dedicated logout button at the bottom of the sidebar, below the user pro
 ## Behavior
 
 ### Click Action
+
 1. User clicks "Logout" button
 2. `handleSignOut()` function is called
 3. `signOut()` from Clerk is executed
 4. User is logged out and redirected (Clerk handles redirect)
 
 ### Visual Feedback
-- **Hover Effect**: 
+
+- **Hover Effect**:
   - Button background glows red
   - Text turns white
   - Icon turns red
@@ -104,11 +112,13 @@ Added a dedicated logout button at the bottom of the sidebar, below the user pro
 ## Responsive Design
 
 ### Desktop
+
 - Button appears at bottom of sidebar
 - Full width within sidebar container
 - Visible at all times
 
 ### Mobile
+
 - Button appears in slide-out menu
 - Same styling and behavior
 - Closes menu after logout
@@ -127,6 +137,7 @@ Added a dedicated logout button at the bottom of the sidebar, below the user pro
 ## Integration
 
 ### Clerk Authentication
+
 - Uses `useClerk()` hook for logout functionality
 - Automatically handles:
   - Session termination
@@ -135,6 +146,7 @@ Added a dedicated logout button at the bottom of the sidebar, below the user pro
   - State management
 
 ### Benefits
+
 - Clear, dedicated logout action
 - Visual distinction from other actions (red color)
 - Easy to find at bottom of sidebar
