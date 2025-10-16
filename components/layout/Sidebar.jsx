@@ -1,9 +1,9 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import { UserButton, useClerk } from '@clerk/nextjs';
+import { useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { UserButton, useClerk } from "@clerk/nextjs";
 import {
   LayoutDashboard,
   PlayCircle,
@@ -15,7 +15,7 @@ import {
   X,
   Sparkles,
   LogOut,
-} from 'lucide-react';
+} from "lucide-react";
 
 const navigation = [
   { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
