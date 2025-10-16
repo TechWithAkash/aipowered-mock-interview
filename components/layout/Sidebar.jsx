@@ -1,9 +1,9 @@
-"use client";
+'use client';
 
-import { useState } from "react";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { UserButton } from "@clerk/nextjs";
+import { useState } from 'react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { UserButton, useClerk } from '@clerk/nextjs';
 import {
   LayoutDashboard,
   PlayCircle,
@@ -14,7 +14,8 @@ import {
   Menu,
   X,
   Sparkles,
-} from "lucide-react";
+  LogOut,
+} from 'lucide-react';
 
 const navigation = [
   { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
@@ -28,6 +29,11 @@ const navigation = [
 export default function Sidebar() {
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { signOut } = useClerk();
+
+  const handleSignOut = async () => {
+    await signOut();
+  };
 
   return (
     <>

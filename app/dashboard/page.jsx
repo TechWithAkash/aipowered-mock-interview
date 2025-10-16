@@ -24,7 +24,6 @@ import {
 import connectDB from "@/lib/db";
 import User from "@/models/User";
 import Interview from "@/models/Interview";
-import DashboardLayout from "@/components/layout/DashboardLayout";
 
 async function getStats(userId) {
   try {
@@ -74,10 +73,9 @@ export default async function DashboardPage() {
   };
 
   return (
-    <DashboardLayout>
-      <div className="space-y-8">
-        {/* Welcome Section */}
-        <div className="relative overflow-hidden bg-gradient-to-r from-violet-600 to-fuchsia-600 rounded-2xl p-8 shadow-2xl">
+    <div className="space-y-8">
+      {/* Welcome Section */}
+      <div className="relative overflow-hidden bg-gradient-to-r from-violet-600 to-fuchsia-600 rounded-2xl p-8 shadow-2xl">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-fuchsia-500/20 via-transparent to-transparent"></div>
           <div className="relative z-10 flex items-center gap-4">
             <div className="w-16 h-16 bg-white/10 backdrop-blur-xl rounded-xl flex items-center justify-center shadow-xl border border-white/20">
@@ -371,6 +369,5 @@ export default async function DashboardPage() {
           </CardContent>
         </Card>
       </div>
-    </DashboardLayout>
   );
 }
