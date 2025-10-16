@@ -256,7 +256,11 @@ export default async function DashboardPage() {
                   Start your first interview to see your practice history here
                 </p>
                 <Link href="/interview/new">
-                  <Button variant="primary" size="lg" className="bg-gradient-to-r from-violet-500 to-fuchsia-500 hover:from-violet-600 hover:to-fuchsia-600 shadow-lg hover:shadow-violet-500/50">
+                  <Button
+                    variant="primary"
+                    size="lg"
+                    className="bg-gradient-to-r from-violet-500 to-fuchsia-500 hover:from-violet-600 hover:to-fuchsia-600 shadow-lg hover:shadow-violet-500/50"
+                  >
                     <PlayCircle className="w-5 h-5 mr-2" />
                     Start Your First Interview
                   </Button>

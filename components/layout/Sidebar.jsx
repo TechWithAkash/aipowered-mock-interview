@@ -1,9 +1,9 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import { UserButton } from '@clerk/nextjs';
+import { useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { UserButton } from "@clerk/nextjs";
 import {
   LayoutDashboard,
   PlayCircle,
@@ -14,15 +14,15 @@ import {
   Menu,
   X,
   Sparkles,
-} from 'lucide-react';
+} from "lucide-react";
 
 const navigation = [
-  { name: 'Dashboard', href: '/dashboard', icon: LayoutDashboard },
-  { name: 'New Interview', href: '/interview/new', icon: PlayCircle },
-  { name: 'Analytics', href: '/analytics', icon: BarChart3 },
-  { name: 'Profile', href: '/profile', icon: User },
-  { name: 'Settings', href: '/settings', icon: Settings },
-  { name: 'Help & Support', href: '/help', icon: HelpCircle },
+  { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
+  { name: "New Interview", href: "/interview/new", icon: PlayCircle },
+  { name: "Analytics", href: "/analytics", icon: BarChart3 },
+  { name: "Profile", href: "/profile", icon: User },
+  { name: "Settings", href: "/settings", icon: Settings },
+  { name: "Help & Support", href: "/help", icon: HelpCircle },
 ];
 
 export default function Sidebar() {
@@ -55,7 +55,7 @@ export default function Sidebar() {
       {/* Sidebar */}
       <aside
         className={`fixed top-0 left-0 z-40 h-screen w-72 bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 border-r border-slate-800/50 shadow-2xl transform transition-transform duration-300 ease-in-out lg:translate-x-0 ${
-          mobileMenuOpen ? 'translate-x-0' : '-translate-x-full'
+          mobileMenuOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
         <div className="flex flex-col h-full">
@@ -75,7 +75,8 @@ export default function Sidebar() {
           {/* Navigation */}
           <nav className="flex-1 px-4 py-6 space-y-2 overflow-y-auto">
             {navigation.map((item) => {
-              const isActive = pathname === item.href || pathname.startsWith(item.href + '/');
+              const isActive =
+                pathname === item.href || pathname.startsWith(item.href + "/");
               const Icon = item.icon;
 
               return (
@@ -85,11 +86,17 @@ export default function Sidebar() {
                   onClick={() => setMobileMenuOpen(false)}
                   className={`flex items-center gap-3 px-4 py-3 rounded-xl font-medium transition-all duration-200 group ${
                     isActive
-                      ? 'bg-gradient-to-r from-violet-500 to-fuchsia-500 text-white shadow-lg shadow-violet-500/30'
-                      : 'text-slate-400 hover:text-white hover:bg-slate-800/50'
+                      ? "bg-gradient-to-r from-violet-500 to-fuchsia-500 text-white shadow-lg shadow-violet-500/30"
+                      : "text-slate-400 hover:text-white hover:bg-slate-800/50"
                   }`}
                 >
-                  <Icon className={`w-5 h-5 ${isActive ? 'text-white' : 'text-slate-500 group-hover:text-violet-400'}`} />
+                  <Icon
+                    className={`w-5 h-5 ${
+                      isActive
+                        ? "text-white"
+                        : "text-slate-500 group-hover:text-violet-400"
+                    }`}
+                  />
                   <span>{item.name}</span>
                   {isActive && (
                     <div className="ml-auto w-2 h-2 rounded-full bg-white shadow-lg shadow-white/50" />
@@ -106,13 +113,15 @@ export default function Sidebar() {
                 <UserButton
                   appearance={{
                     elements: {
-                      avatarBox: 'w-10 h-10',
+                      avatarBox: "w-10 h-10",
                     },
                   }}
                 />
               </div>
               <div className="flex-1 min-w-0">
-                <p className="text-sm font-medium text-white truncate">Account</p>
+                <p className="text-sm font-medium text-white truncate">
+                  Account
+                </p>
                 <p className="text-xs text-slate-500">Manage profile</p>
               </div>
             </div>
