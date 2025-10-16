@@ -117,9 +117,19 @@
 // }
 
 import React from 'react';
+import Link from 'next/link';
+import { currentUser } from '@clerk/nextjs/server';
+import { redirect } from 'next/navigation';
 import { Sparkles, Brain, TrendingUp, Award, Zap, CheckCircle, ArrowRight, MessageSquare, BarChart3, Users } from 'lucide-react';
 
-export default function ModernLandingPage() {
+export default async function ModernLandingPage() {
+  const user = await currentUser();
+
+  // If user is logged in, redirect to dashboard
+  if (user) {
+    redirect('/dashboard');
+  }
+
   return (
     <div className="min-h-screen bg-slate-950">
       {/* Navigation */}
@@ -133,12 +143,16 @@ export default function ModernLandingPage() {
               <span className="text-xl font-bold text-white">InterviewAI</span>
             </div>
             <div className="flex items-center gap-4">
-              <button className="px-6 py-2 text-slate-300 hover:text-white transition-colors">
-                Sign In
-              </button>
-              <button className="px-6 py-2 bg-gradient-to-r from-violet-500 to-fuchsia-500 text-white rounded-xl font-semibold hover:shadow-lg hover:shadow-violet-500/50 transition-all">
-                Get Started
-              </button>
+              <Link href="/sign-in">
+                <button className="px-6 py-2 text-slate-300 hover:text-white transition-colors">
+                  Sign In
+                </button>
+              </Link>
+              <Link href="/sign-up">
+                <button className="px-6 py-2 bg-gradient-to-r from-violet-500 to-fuchsia-500 text-white rounded-xl font-semibold hover:shadow-lg hover:shadow-violet-500/50 transition-all">
+                  Get Started
+                </button>
+              </Link>
             </div>
           </div>
         </div>
@@ -174,10 +188,12 @@ export default function ModernLandingPage() {
 
             {/* CTA Buttons */}
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-16">
-              <button className="group px-8 py-4 bg-gradient-to-r from-violet-500 to-fuchsia-500 text-white rounded-xl font-semibold hover:shadow-2xl hover:shadow-violet-500/50 transition-all flex items-center gap-2">
-                Start Free Trial
-                <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-              </button>
+              <Link href="/sign-up">
+                <button className="group px-8 py-4 bg-gradient-to-r from-violet-500 to-fuchsia-500 text-white rounded-xl font-semibold hover:shadow-2xl hover:shadow-violet-500/50 transition-all flex items-center gap-2">
+                  Start Free Trial
+                  <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                </button>
+              </Link>
               <button className="px-8 py-4 bg-slate-800/50 border border-slate-700 text-white rounded-xl font-semibold hover:bg-slate-800 transition-all">
                 Watch Demo
               </button>
@@ -395,10 +411,12 @@ export default function ModernLandingPage() {
             <p className="text-xl text-violet-100 mb-8 max-w-2xl mx-auto">
               Join thousands of successful candidates who landed their dream jobs with our AI-powered platform
             </p>
-            <button className="group px-8 py-4 bg-white text-violet-600 rounded-xl font-bold text-lg hover:shadow-2xl hover:shadow-white/50 transition-all inline-flex items-center gap-2">
-              Start Your Free Trial
-              <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-            </button>
+            <Link href="/sign-up">
+              <button className="group px-8 py-4 bg-white text-violet-600 rounded-xl font-bold text-lg hover:shadow-2xl hover:shadow-white/50 transition-all inline-flex items-center gap-2">
+                Start Your Free Trial
+                <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+              </button>
+            </Link>
             <p className="text-violet-100 text-sm mt-4">No credit card required • 7 days free trial</p>
           </div>
         </div>

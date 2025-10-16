@@ -24,7 +24,7 @@ import {
 import connectDB from "@/lib/db";
 import User from "@/models/User";
 import Interview from "@/models/Interview";
-import AppLayout from "@/components/layout/AppLayout";
+import DashboardLayout from "@/components/layout/DashboardLayout";
 
 async function getStats(userId) {
   try {
@@ -74,19 +74,20 @@ export default async function DashboardPage() {
   };
 
   return (
-    <AppLayout>
+    <DashboardLayout>
       <div className="space-y-8">
         {/* Welcome Section */}
-        <div className="bg-gradient-to-r from-blue-600 to-indigo-600 rounded-2xl p-8 shadow-xl">
-          <div className="flex items-center gap-4">
-            <div className="w-16 h-16 bg-white rounded-xl flex items-center justify-center shadow-lg">
-              <Sparkles className="w-8 h-8 text-blue-600" />
+        <div className="relative overflow-hidden bg-gradient-to-r from-violet-600 to-fuchsia-600 rounded-2xl p-8 shadow-2xl">
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-fuchsia-500/20 via-transparent to-transparent"></div>
+          <div className="relative z-10 flex items-center gap-4">
+            <div className="w-16 h-16 bg-white/10 backdrop-blur-xl rounded-xl flex items-center justify-center shadow-xl border border-white/20">
+              <Sparkles className="w-8 h-8 text-white" />
             </div>
             <div>
               <h1 className="text-3xl font-bold text-white mb-2">
                 Welcome back, {user.firstName || user.username || "there"}! 👋
               </h1>
-              <p className="text-blue-100 text-lg">
+              <p className="text-violet-100 text-lg">
                 Ready to practice and improve your interview skills?
               </p>
             </div>
@@ -96,72 +97,72 @@ export default async function DashboardPage() {
         {/* Quick Stats */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {/* Total Interviews Card */}
-          <Card className="border-0 shadow-xl bg-gradient-to-br from-white to-blue-50 hover:shadow-2xl transition-all duration-300 hover:-translate-y-1">
+          <Card className="glass border border-slate-800/50 hover:border-violet-500/50 shadow-xl hover:shadow-violet-500/10 transition-all duration-300 hover:-translate-y-1 group">
             <CardContent className="pt-6">
               <div className="flex items-center justify-between mb-4">
-                <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl flex items-center justify-center shadow-lg">
+                <div className="w-12 h-12 bg-gradient-to-br from-violet-500 to-fuchsia-500 rounded-xl flex items-center justify-center shadow-lg group-hover:shadow-violet-500/50 transition-shadow">
                   <Target className="w-6 h-6 text-white" />
                 </div>
                 <div className="text-3xl">🎯</div>
               </div>
-              <p className="text-sm font-medium text-gray-600 mb-1">
+              <p className="text-sm font-medium text-slate-400 mb-1">
                 Total Interviews
               </p>
-              <p className="text-4xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
+              <p className="text-4xl font-bold bg-gradient-to-r from-violet-500 to-fuchsia-500 bg-clip-text text-transparent">
                 {stats.totalInterviews}
               </p>
             </CardContent>
           </Card>
 
           {/* Completed Card */}
-          <Card className="border-0 shadow-xl bg-gradient-to-br from-white to-green-50 hover:shadow-2xl transition-all duration-300 hover:-translate-y-1">
+          <Card className="glass border border-slate-800/50 hover:border-emerald-500/50 shadow-xl hover:shadow-emerald-500/10 transition-all duration-300 hover:-translate-y-1 group">
             <CardContent className="pt-6">
               <div className="flex items-center justify-between mb-4">
-                <div className="w-12 h-12 bg-gradient-to-br from-green-500 to-green-600 rounded-xl flex items-center justify-center shadow-lg">
+                <div className="w-12 h-12 bg-gradient-to-br from-emerald-500 to-green-500 rounded-xl flex items-center justify-center shadow-lg group-hover:shadow-emerald-500/50 transition-shadow">
                   <PlayCircle className="w-6 h-6 text-white" />
                 </div>
                 <div className="text-3xl">✅</div>
               </div>
-              <p className="text-sm font-medium text-gray-600 mb-1">
+              <p className="text-sm font-medium text-slate-400 mb-1">
                 Completed
               </p>
-              <p className="text-4xl font-bold bg-gradient-to-r from-green-600 to-emerald-600 bg-clip-text text-transparent">
+              <p className="text-4xl font-bold bg-gradient-to-r from-emerald-500 to-green-500 bg-clip-text text-transparent">
                 {stats.completedInterviews}
               </p>
             </CardContent>
           </Card>
 
           {/* Average Score Card */}
-          <Card className="border-0 shadow-xl bg-gradient-to-br from-white to-purple-50 hover:shadow-2xl transition-all duration-300 hover:-translate-y-1">
+          <Card className="glass border border-slate-800/50 hover:border-purple-500/50 shadow-xl hover:shadow-purple-500/10 transition-all duration-300 hover:-translate-y-1 group">
             <CardContent className="pt-6">
               <div className="flex items-center justify-between mb-4">
-                <div className="w-12 h-12 bg-gradient-to-br from-purple-500 to-purple-600 rounded-xl flex items-center justify-center shadow-lg">
+                <div className="w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-500 rounded-xl flex items-center justify-center shadow-lg group-hover:shadow-purple-500/50 transition-shadow">
                   <TrendingUp className="w-6 h-6 text-white" />
                 </div>
                 <div className="text-3xl">📊</div>
               </div>
-              <p className="text-sm font-medium text-gray-600 mb-1">
+              <p className="text-sm font-medium text-slate-400 mb-1">
                 Average Score
               </p>
-              <p className="text-4xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
+              <p className="text-4xl font-bold bg-gradient-to-r from-purple-500 to-pink-500 bg-clip-text text-transparent">
                 {stats.averageScore}%
               </p>
             </CardContent>
           </Card>
 
           {/* Current Streak Card */}
-          <Card className="border-0 shadow-xl bg-gradient-to-br from-white to-orange-50 hover:shadow-2xl transition-all duration-300 hover:-translate-y-1">
+          <Card className="glass border border-slate-800/50 hover:border-orange-500/50 shadow-xl hover:shadow-orange-500/10 transition-all duration-300 hover:-translate-y-1 group">
             <CardContent className="pt-6">
               <div className="flex items-center justify-between mb-4">
-                <div className="w-12 h-12 bg-gradient-to-br from-orange-500 to-red-500 rounded-xl flex items-center justify-center shadow-lg">
+                <div className="w-12 h-12 bg-gradient-to-br from-orange-500 to-red-500 rounded-xl flex items-center justify-center shadow-lg group-hover:shadow-orange-500/50 transition-shadow">
                   <Flame className="w-6 h-6 text-white" />
                 </div>
                 <div className="text-3xl">🔥</div>
               </div>
-              <p className="text-sm font-medium text-gray-600 mb-1">
+              <p className="text-sm font-medium text-slate-400 mb-1">
                 Current Streak
               </p>
-              <p className="text-4xl font-bold bg-gradient-to-r from-orange-600 to-red-600 bg-clip-text text-transparent">
+              <p className="text-4xl font-bold bg-gradient-to-r from-orange-500 to-red-500 bg-clip-text text-transparent">
                 {stats.currentStreak}
               </p>
             </CardContent>
@@ -170,18 +171,18 @@ export default async function DashboardPage() {
 
         {/* Quick Actions */}
         <div className="grid md:grid-cols-2 gap-6">
-          <Card className="border-0 shadow-xl hover:shadow-2xl transition-all duration-300 overflow-hidden group">
-            <div className="absolute inset-0 bg-gradient-to-br from-blue-500 to-indigo-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+          <Card className="glass border border-slate-800/50 hover:border-violet-500/50 shadow-xl hover:shadow-violet-500/20 transition-all duration-300 overflow-hidden group">
+            <div className="absolute inset-0 bg-gradient-to-br from-violet-500/10 to-fuchsia-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
             <CardHeader className="relative z-10">
               <div className="flex items-center gap-3 mb-2">
-                <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-xl flex items-center justify-center shadow-lg group-hover:bg-white transition-colors">
-                  <PlayCircle className="w-6 h-6 text-white group-hover:text-blue-600 transition-colors" />
+                <div className="w-12 h-12 bg-gradient-to-br from-violet-500 to-fuchsia-500 rounded-xl flex items-center justify-center shadow-lg group-hover:shadow-violet-500/50 transition-shadow">
+                  <PlayCircle className="w-6 h-6 text-white" />
                 </div>
-                <CardTitle className="text-2xl group-hover:text-white transition-colors">
+                <CardTitle className="text-2xl text-white group-hover:text-violet-300 transition-colors">
                   Start New Interview
                 </CardTitle>
               </div>
-              <CardDescription className="text-base group-hover:text-blue-100 transition-colors">
+              <CardDescription className="text-base text-slate-400 group-hover:text-slate-300 transition-colors">
                 Choose your interview type and begin practicing immediately
               </CardDescription>
             </CardHeader>
@@ -190,7 +191,7 @@ export default async function DashboardPage() {
                 <Button
                   variant="primary"
                   size="lg"
-                  className="w-full bg-white text-blue-600 hover:bg-blue-50 group-hover:bg-blue-600 group-hover:text-white"
+                  className="w-full bg-gradient-to-r from-violet-500 to-fuchsia-500 hover:from-violet-600 hover:to-fuchsia-600 shadow-lg hover:shadow-violet-500/50"
                 >
                   <PlayCircle className="w-5 h-5 mr-2" />
                   Start Interview
@@ -200,18 +201,18 @@ export default async function DashboardPage() {
             </CardContent>
           </Card>
 
-          <Card className="border-0 shadow-xl hover:shadow-2xl transition-all duration-300 overflow-hidden group">
-            <div className="absolute inset-0 bg-gradient-to-br from-purple-500 to-pink-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+          <Card className="glass border border-slate-800/50 hover:border-purple-500/50 shadow-xl hover:shadow-purple-500/20 transition-all duration-300 overflow-hidden group">
+            <div className="absolute inset-0 bg-gradient-to-br from-purple-500/10 to-pink-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
             <CardHeader className="relative z-10">
               <div className="flex items-center gap-3 mb-2">
-                <div className="w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-600 rounded-xl flex items-center justify-center shadow-lg group-hover:bg-white transition-colors">
-                  <TrendingUp className="w-6 h-6 text-white group-hover:text-purple-600 transition-colors" />
+                <div className="w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-500 rounded-xl flex items-center justify-center shadow-lg group-hover:shadow-purple-500/50 transition-shadow">
+                  <TrendingUp className="w-6 h-6 text-white" />
                 </div>
-                <CardTitle className="text-2xl group-hover:text-white transition-colors">
+                <CardTitle className="text-2xl text-white group-hover:text-purple-300 transition-colors">
                   View Analytics
                 </CardTitle>
               </div>
-              <CardDescription className="text-base group-hover:text-purple-100 transition-colors">
+              <CardDescription className="text-base text-slate-400 group-hover:text-slate-300 transition-colors">
                 Track your progress and identify areas for improvement
               </CardDescription>
             </CardHeader>
@@ -220,7 +221,7 @@ export default async function DashboardPage() {
                 <Button
                   variant="outline"
                   size="lg"
-                  className="w-full border-2 hover:bg-purple-50 group-hover:bg-white group-hover:text-purple-600 group-hover:border-white"
+                  className="w-full border-2 border-slate-700 hover:border-purple-500 hover:bg-purple-500/10 text-white shadow-lg hover:shadow-purple-500/50"
                 >
                   <TrendingUp className="w-5 h-5 mr-2" />
                   View Analytics
@@ -232,30 +233,30 @@ export default async function DashboardPage() {
         </div>
 
         {/* Recent Interviews */}
-        <Card className="border-0 shadow-xl">
-          <CardHeader className="bg-gradient-to-r from-blue-50 to-indigo-50 border-b">
-            <CardTitle className="text-2xl flex items-center gap-2">
-              <Trophy className="w-6 h-6 text-blue-600" />
+        <Card className="glass border border-slate-800/50 shadow-xl">
+          <CardHeader className="bg-gradient-to-r from-violet-500/10 to-fuchsia-500/10 backdrop-blur-xl border-b border-slate-800/50">
+            <CardTitle className="text-2xl flex items-center gap-2 text-white">
+              <Trophy className="w-6 h-6 text-violet-400" />
               Recent Interviews
             </CardTitle>
-            <CardDescription className="text-base">
+            <CardDescription className="text-base text-slate-400">
               Your latest practice sessions
             </CardDescription>
           </CardHeader>
           <CardContent className="pt-6">
             {stats.totalInterviews === 0 ? (
               <div className="text-center py-12">
-                <div className="w-24 h-24 bg-gradient-to-br from-blue-100 to-indigo-100 rounded-full mx-auto mb-6 flex items-center justify-center">
-                  <PlayCircle className="w-12 h-12 text-blue-600" />
+                <div className="w-24 h-24 bg-gradient-to-br from-violet-500/20 to-fuchsia-500/20 rounded-full mx-auto mb-6 flex items-center justify-center backdrop-blur-xl border border-violet-500/30">
+                  <PlayCircle className="w-12 h-12 text-violet-400" />
                 </div>
-                <h3 className="text-xl font-bold text-gray-900 mb-3">
+                <h3 className="text-xl font-bold text-white mb-3">
                   No interviews yet
                 </h3>
-                <p className="text-gray-600 mb-6 max-w-md mx-auto">
+                <p className="text-slate-400 mb-6 max-w-md mx-auto">
                   Start your first interview to see your practice history here
                 </p>
                 <Link href="/interview/new">
-                  <Button variant="primary" size="lg">
+                  <Button variant="primary" size="lg" className="bg-gradient-to-r from-violet-500 to-fuchsia-500 hover:from-violet-600 hover:to-fuchsia-600 shadow-lg hover:shadow-violet-500/50">
                     <PlayCircle className="w-5 h-5 mr-2" />
                     Start Your First Interview
                   </Button>
@@ -266,16 +267,16 @@ export default async function DashboardPage() {
                 {stats.recentInterviews.map((interview) => (
                   <div
                     key={interview._id.toString()}
-                    className="flex items-center justify-between p-5 border-2 border-gray-100 rounded-xl hover:border-blue-200 hover:bg-blue-50 transition-all duration-200 group"
+                    className="flex items-center justify-between p-5 border-2 border-slate-800/50 rounded-xl hover:border-violet-500/50 hover:bg-violet-500/5 transition-all duration-200 group backdrop-blur-xl"
                   >
                     <div className="flex items-center gap-4 flex-1">
                       <div
                         className={`w-14 h-14 rounded-xl flex items-center justify-center shadow-lg ${
                           interview.status === "completed"
-                            ? "bg-gradient-to-br from-green-500 to-emerald-600"
+                            ? "bg-gradient-to-br from-emerald-500 to-green-600"
                             : interview.status === "in_progress"
-                            ? "bg-gradient-to-br from-blue-500 to-indigo-600"
-                            : "bg-gradient-to-br from-gray-400 to-gray-500"
+                            ? "bg-gradient-to-br from-violet-500 to-fuchsia-600"
+                            : "bg-gradient-to-br from-slate-600 to-slate-700"
                         }`}
                       >
                         {interview.status === "completed" ? (
@@ -287,7 +288,7 @@ export default async function DashboardPage() {
 
                       <div className="flex-1">
                         <div className="flex items-center gap-3 mb-2">
-                          <h3 className="font-bold text-gray-900 text-lg capitalize">
+                          <h3 className="font-bold text-white text-lg capitalize">
                             {interview.config.type} Interview
                           </h3>
                           <Badge
@@ -303,7 +304,7 @@ export default async function DashboardPage() {
                             {interview.status.replace("_", " ")}
                           </Badge>
                         </div>
-                        <div className="flex items-center gap-4 text-sm text-gray-600">
+                        <div className="flex items-center gap-4 text-sm text-slate-400">
                           <span className="capitalize font-medium">
                             {interview.config.category}
                           </span>
@@ -327,14 +328,14 @@ export default async function DashboardPage() {
 
                       {interview.status === "completed" && (
                         <div className="text-right mr-4">
-                          <div className="text-3xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
+                          <div className="text-3xl font-bold bg-gradient-to-r from-violet-500 to-fuchsia-500 bg-clip-text text-transparent">
                             {interview.scores?.average
                               ? Math.round(interview.scores.average)
                               : interview.scores?.overall
                               ? Math.round(interview.scores.overall)
                               : "N/A"}
                           </div>
-                          <div className="text-xs text-gray-600 font-medium">
+                          <div className="text-xs text-slate-500 font-medium">
                             Score
                           </div>
                         </div>
@@ -351,7 +352,7 @@ export default async function DashboardPage() {
                       <Button
                         variant="outline"
                         size="sm"
-                        className="group-hover:bg-blue-600 group-hover:text-white group-hover:border-blue-600 transition-colors"
+                        className="border-slate-700 text-white hover:bg-violet-500 hover:text-white hover:border-violet-500 transition-colors group-hover:shadow-violet-500/30"
                       >
                         {interview.status === "completed"
                           ? "View Results"
@@ -366,6 +367,6 @@ export default async function DashboardPage() {
           </CardContent>
         </Card>
       </div>
-    </AppLayout>
+    </DashboardLayout>
   );
 }
