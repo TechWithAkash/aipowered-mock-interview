@@ -113,7 +113,8 @@ export default function Sidebar() {
           </nav>
 
           {/* User Section */}
-          <div className="p-4 border-t border-slate-800/50">
+          <div className="p-4 border-t border-slate-800/50 space-y-3">
+            {/* User Profile */}
             <div className="flex items-center gap-3 p-3 rounded-xl bg-slate-800/30 backdrop-blur-xl border border-slate-700/50">
               <div className="ring-2 ring-violet-500/50 rounded-full">
                 <UserButton
@@ -131,6 +132,15 @@ export default function Sidebar() {
                 <p className="text-xs text-slate-500">Manage profile</p>
               </div>
             </div>
+
+            {/* Logout Button */}
+            <button
+              onClick={handleSignOut}
+              className="w-full flex items-center gap-3 px-4 py-3 rounded-xl font-medium transition-all duration-200 group text-slate-400 hover:text-white hover:bg-red-500/10 border border-transparent hover:border-red-500/50"
+            >
+              <LogOut className="w-5 h-5 text-slate-500 group-hover:text-red-400" />
+              <span>Logout</span>
+            </button>
           </div>
         </div>
       </aside>
